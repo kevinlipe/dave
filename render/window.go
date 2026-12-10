@@ -54,6 +54,7 @@ func Open(cfg *config.Config) (*Window, error) {
 	if err := sdl.Init(sdl.INIT_VIDEO); err != nil {
 		return nil, fmt.Errorf("render: sdl init: %w", err)
 	}
+	makeMotifAtom() // or dwm floats the window; see motif.go
 
 	win, err := sdl.CreateWindow(
 		"dave",
